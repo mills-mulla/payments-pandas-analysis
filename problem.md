@@ -11,3 +11,4 @@ Q3. usage stats
     1. peak hours > know when most users are purchasing and shedule maintenance outside those  hourse put support during thos times 
     2. revenue by payment channel > know which payment channel most user use hence focus on improving the purchase flow 
     3. repeat customers > help know churn adn customers at risk
+##updaqted
