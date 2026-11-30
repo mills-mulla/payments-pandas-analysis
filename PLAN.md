@@ -2,7 +2,8 @@
 
 ## Problem
 
-I am analysing one month of payment transactions for a subscription / billing business. The person who asks the questions is the **Finance Manager**. I use synthetic data (about 50,000 rows) because real customer phone numbers and amounts do not belong in a public repo.
+Analysing one month of payment transactions for a subscription / billing business. Questions asked by the  **Finance Manager**. 
+Using synthetic data (about 50,000 rows) because real customer phone numbers and amounts do not belong in a public repo.
 
 These are the questions I want to answer, and what each answer changes:
 
@@ -10,15 +11,15 @@ These are the questions I want to answer, and what each answer changes:
 | --- | --- | --- |
 | Q1 | Which plan or service earns the most revenue, and on which days? | The Finance Manager promotes the top plans and reviews or reprices the weakest ones. |
 | Q2 | What is the payment failure rate, and why is it at that value (by channel, hour and error code)? | The payments lead contacts the provider or fixes the checkout step for the channel, hour or error code that fails most. |
-| Q3a | What are the peak hours? | I schedule maintenance outside peak hours and put support staff on during them. |
+| Q3a | What are the peak hours? |  schedule maintenance outside peak hours and put support staff on during them. |
 | Q3b | How much revenue does each payment channel bring? | The product team improves checkout for the channel that earns the most first. |
 | Q3c | Which customers are repeat customers, and which have stopped paying? | Customer success sends reminders to customers with no successful payment in the last 30 days. |
 
 ## Requirements
 
-What I need, what I must produce, and what I will not do for each question:
+What is needed, what must be produced, and what  will not be done for each question:
 
-| Question | I need these columns | I must produce | I will not do |
+| Question |  needed columns |  must produce |  will not do |
 | --- | --- | --- | --- |
 | Q1 | `amount`, `status`, `product`, `timestamp` | Revenue (successful payments only) per product and per weekday | Forecast future revenue |
 | Q2 | `status`, `channel`, `error_code`, `timestamp` | The overall failure rate, and the rate by channel, by hour and by error code | Fix the failures or predict which payment will fail |
@@ -54,7 +55,7 @@ payments-pandas-analysis/
 
 ## Build order
 
-I build the things that other things depend on first.
+build things that other things depend on first.
 
 1. Project setup: folder, `pyproject.toml`, virtual environment, first commit.
 2. `generate.py`: nothing else can be tested without data. I plant known patterns (for example, one channel fails more at night) so I can check that my analysis finds them.
