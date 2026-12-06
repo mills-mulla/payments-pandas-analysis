@@ -38,3 +38,13 @@ def plant_missing_channel(df, frac=0.03, seed=None):
     out = df.copy()
     out.loc[out.index[rows], "channel"] = np.nan
     return out
+
+def plant_text_amounts(df, frac=0.02, seed=None):
+    rng = np.random.default_rng(seed)
+    n_text = int(len(df) * frac)
+    rows = rng.choice(len(df), size=n_text, replace=False)
+    out = df.copy()
+    out["amount"] = out["amount"].astype(object)
+    col = out.columns.get_loc("amount")
+    out.iloc[rows, col] = out["amount"].iloc[rows].map(lambda a: f"KES {a: ,}")
+    return out

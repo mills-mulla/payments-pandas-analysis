@@ -1,5 +1,5 @@
 import pandas as pd
-from payments.generate import make_transactions, plant_duplicates, plant_missing_channel
+from payments.generate import make_transactions, plant_duplicates, plant_missing_channel,plant_text_amounts
 
 
 COLUMNS = [
@@ -42,3 +42,11 @@ def test_plant_missing_channel_blanks_some_rows():
     dirty = plant_missing_channel(df, frac=0.03, seed=4)
     assert dirty["channel"].isna().sum() == 30
     assert df["channel"].isna().sum() == 0
+
+def test_plant_text_amounts_turns_some_int_strings():
+    df = make_transactions(n_rows=1000, seed=5)
+    dirty = plant_text_amounts(df, frac=0.02, seed=5)
+    is_text = dirty["amount"].map(lambda v: isinstance(v, str))
+    assert is_text.sum() == 20
+    assert not df["amount"].map(lambda v: isinstance(v, str)).any()
+
