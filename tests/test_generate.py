@@ -1,5 +1,5 @@
 import pandas as pd
-from payments.generate import make_transactions, plant_duplicates, plant_missing_channel,plant_text_amounts
+from payments.generate import make_transactions, plant_duplicates, plant_missing_channel, plant_text_amounts, plant_mixed_timestamps 
 
 
 COLUMNS = [
@@ -50,3 +50,9 @@ def test_plant_text_amounts_turns_some_int_strings():
     assert is_text.sum() == 20
     assert not df["amount"].map(lambda v: isinstance(v, str)).any()
 
+def plant_mixed_timestamps_uses_two_formats():
+    df = make_transactins(n_rows=1000, seed=6)
+    dirty = plant_mixed_timestamps(df, frac=0.25, seed=6)
+    has_slash = dirty["timestamp"].str.contains("/")
+    assert has_slash.sum() == 250
+    assert (~has_slash).sum == 750

@@ -48,3 +48,14 @@ def plant_text_amounts(df, frac=0.02, seed=None):
     col = out.columns.get_loc("amount")
     out.iloc[rows, col] = out["amount"].iloc[rows].map(lambda a: f"KES {a: ,}")
     return out
+
+
+def plant_mixed_timestamps(df, frac=0.25, seed=None):
+    rng = np.random.default_rng(seed)
+    n_alt = int(len(df) * frac)
+    rows = rng.choice(len(df), size=n_alt, replace=False)
+    out = df.copy()
+    out["timestamp"] = out["timestamp"].dt.strftime("%Y-%m-%d %H:%M:%S")
+    col = out.columns.get_loc("timestamp")
+    out.iloc[rows, col] = df["timestamp"].iloc[rows].dt.strftime("%d-%m-%Y %H:%M").to_numpy()
+    return out
