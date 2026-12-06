@@ -1,0 +1,27 @@
+import numpy as np 
+import pandas as pd 
+
+PRODUCTS = ["basic", "standard", "premium"]
+PRICES = {"basic": 500, "standard": 1000, "premium": 2500}
+ERROR_CODES = ["E01", "E02", "E03"]
+CHANNELS = ["mpesa", "card", "airtel"]
+
+def make_transactions(n_rows, seed=None):
+    rng = np.random.default_rng(seed)
+    product = rng.choice(PRODUCTS, n_rows)
+    seconds = rng.integers(0, 30 * 24 * 3600, n_rows)
+    status = rng.choice(["success", "failed"], n_rows, p=[0.9, 0.1])
+    error_code =np.where(status == "failed", rng.choice(ERROR_CODES, n_rows), "")
+
+    return pd.DataFrame(
+        {
+            "transaction_id": np.arange(1, n_rows + 1),
+            "timestamp": pd.Timestamp("2026-10-01") + pd.to_timedelta(seconds, unit="s"),
+            "customer_id": rng.integers(1, 2001, n_rows),
+            "product": product,
+            "channel": rng.choice(CHANNELS, n_rows),
+            "amount": pd.Series(product).map(PRICES),
+            "status": status,
+            "error_code": error_code,
+        }
+    )
