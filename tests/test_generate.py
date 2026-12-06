@@ -1,5 +1,6 @@
 import pandas as pd
-from payments.generate import make_transactions
+from payments.generate import make_transactions, plant_duplicates, plant_missing_channel
+
 
 COLUMNS = [
     "transaction_id",
@@ -29,3 +30,15 @@ def test_error_codes_only_on_failed_rows():
     failed = df["status"] == "failed"
     assert (df.loc[failed, "error_code"] != "").all()
     assert (df.loc[~failed, "error_code"] == "").all()
+
+def test_plant_duplicate_repeats_ids():
+    df = make_transactions(n_rows=1000, seed=3)
+    dirty = plant_duplicates(df, frac=0.02, seed=3)
+    assert len(dirty) == 1020
+    assert dirty["transaction_id"].duplicated().sum() == 20
+
+def test_plant_missing_channel_blanks_some_rows():
+    df = make_transactions(n_rows=1000, seed=4)
+    dirty = plant_missing_channel(df, frac=0.03, seed=4)
+    assert dirty["channel"].isna().sum() == 30
+    assert df["channel"].isna().sum() == 0

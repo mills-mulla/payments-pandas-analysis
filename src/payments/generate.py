@@ -25,3 +25,16 @@ def make_transactions(n_rows, seed=None):
             "error_code": error_code,
         }
     )
+
+def plant_duplicates(df, frac=0.01, seed=None):
+    n_dupes = int(len(df) * frac)
+    copies = df.sample(n=n_dupes, random_state=seed)
+    return pd.concat([df, copies], ignore_index=True)
+
+def plant_missing_channel(df, frac=0.03, seed=None):
+    rng = np.random.default_rng(seed)
+    n_missing = int(len(df) * frac)
+    rows = rng.choice(len(df), size=n_missing,replace=False)
+    out = df.copy()
+    out.loc[out.index[rows], "channel"] = np.nan
+    return out
