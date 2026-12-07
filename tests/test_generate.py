@@ -1,5 +1,5 @@
 import pandas as pd
-from payments.generate import make_transactions, plant_duplicates, plant_missing_channel, plant_text_amounts, plant_mixed_timestamps 
+from payments.generate import make_transactions, plant_duplicates, plant_missing_channel, plant_text_amounts, plant_mixed_timestamps, build_dataset
 
 
 COLUMNS = [
@@ -56,3 +56,18 @@ def plant_mixed_timestamps_uses_two_formats():
     has_slash = dirty["timestamp"].str.contains("/")
     assert has_slash.sum() == 250
     assert (~has_slash).sum == 750
+
+def test_airtel_fails_more_at_night():
+    df = make_transactions(n_rows=20000, seed=7)
+    night = df["timestamp"].dt.hour < 6
+    airtel = df["channel"] == "airtel"
+    failed = df["status"] == "failed"
+    night_rate = failed[airtel & night].mean()
+    other_rate = failed[~(airtel & night)].mean()
+    assert night_rate > other_rate + 0.1
+
+def test_built_dataset_has_planted_problems():
+    df = build_dataset(n_rows=1000, seed=8)
+    assert len(df) == 1010
+    assert df["transaction_id"].duplicated().sum() == 10
+    assert df["channel"].isna().sum() > 0
