@@ -50,12 +50,12 @@ def test_plant_text_amounts_turns_some_int_strings():
     assert is_text.sum() == 20
     assert not df["amount"].map(lambda v: isinstance(v, str)).any()
 
-def plant_mixed_timestamps_uses_two_formats():
-    df = make_transactins(n_rows=1000, seed=6)
+def test_plant_mixed_timestamps_uses_two_formats():
+    df = make_transactions(n_rows=1000, seed=6)
     dirty = plant_mixed_timestamps(df, frac=0.25, seed=6)
-    has_slash = dirty["timestamp"].str.contains("/")
-    assert has_slash.sum() == 250
-    assert (~has_slash).sum == 750
+    lengths = dirty["timestamp"].str.len()
+    assert (lengths == 16).sum() == 250
+    assert (lengths == 19).sum() == 750
 
 def test_airtel_fails_more_at_night():
     df = make_transactions(n_rows=20000, seed=7)

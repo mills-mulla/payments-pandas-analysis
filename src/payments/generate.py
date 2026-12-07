@@ -61,7 +61,7 @@ def plant_mixed_timestamps(df, frac=0.25, seed=None):
     out = df.copy()
     out["timestamp"] = out["timestamp"].dt.strftime("%Y-%m-%d %H:%M:%S")
     col = out.columns.get_loc("timestamp")
-    out.iloc[rows, col] = df["timestamp"].iloc[rows].dt.strftime("%d-%m-%Y %H:%M").to_numpy()
+    out.iloc[rows, col] = df["timestamp"].iloc[rows].dt.strftime("%d/%m/%Y %H:%M").to_numpy()
     return out
 
 def build_dataset(n_rows=50000, seed=42):
